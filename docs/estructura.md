@@ -144,6 +144,7 @@ Los iconos se dibujan una sola vez, como `<symbol id="icon-…">` en `html/icons
 |---|---|
 | `mod.rs` | Proyecto, API key, nombres de las colecciones y la conexión compartida: se abre la primera vez que se usa, con un límite de 15 s por petición, y `reset()` la cambia por una nueva |
 | `credentials.rs` | Se identifica solo con la API key (`x-goog-api-key`), igual que el SDK web sin sesión |
+| `roots.rs` | Certificados raíz de la conexión: los de Windows (los de la empresa) y los de Mozilla incluidos en la app (los de Google aunque Windows aún no los tenga), juntos en `roots.pem`. Si falla, pide a Windows que descargue el que falta |
 
 #### `sync/`
 

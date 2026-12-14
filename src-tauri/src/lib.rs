@@ -27,6 +27,7 @@ mod window;
 use tauri::RunEvent;
 
 pub fn run() {
+    firebase::roots::install();
     let args: Vec<String> = std::env::args().collect();
     // Embedded once: the web assets are part of the context, and each call would embed them again.
     let context = tauri::generate_context!();

@@ -1,5 +1,6 @@
 ## Novedades
 
+- Arreglada la conexión en equipos donde fallaba por un certificado no reconocido (por ejemplo, algunas VDI o redes de empresa).
 - Aplicación rehecha: ocupa unos 7 MB (antes 93), arranca en menos de un segundo y gasta mucha menos memoria.
 - Aspecto nuevo, instalador opcional y arranque con Windows.
 - Interruptor para activar o desactivar la sincronización, en la ventana y en el menú de la bandeja. Se recuerda al reiniciar.

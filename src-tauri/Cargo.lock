@@ -726,6 +726,8 @@ dependencies = [
  "jiff",
  "minisign-verify",
  "reqwest",
+ "rustls-pki-types",
+ "schannel",
  "semver",
  "serde",
  "serde_json",
@@ -738,6 +740,7 @@ dependencies = [
  "tauri-plugin-single-instance",
  "tauri-specta",
  "tokio",
+ "webpki-root-certs",
  "zip",
 ]
 

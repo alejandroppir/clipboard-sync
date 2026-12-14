@@ -1,6 +1,7 @@
 //! Firestore connection shared by the whole app.
 
 mod credentials;
+pub mod roots;
 
 use firestore::{FirestoreDb, FirestoreDbOptions, FirestoreResult};
 use std::time::Duration;
@@ -36,7 +37,16 @@ impl Firebase {
             return Ok(db.clone());
         }
         let options = FirestoreDbOptions::new(PROJECT_ID.to_string()).with_request_timeout(REQUEST_TIMEOUT);
-        let db = FirestoreDb::with_options_auth(options, credentials::api_key(API_KEY)).await?;
+        // The roots Windows has now, which may have grown since the last connection.
+        let _ = roots::write();
+        let db = match FirestoreDb::with_options_auth(options, credentials::api_key(API_KEY)).await {
+            Ok(db) => db,
+            Err(error) => {
+                // If Google's certificate was the problem, Windows fetches the missing root for the next try.
+                roots::ask_windows().await;
+                return Err(error);
+            }
+        };
         *shared = Some(db.clone());
         Ok(db)
     }
