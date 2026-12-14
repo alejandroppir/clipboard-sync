@@ -21,7 +21,9 @@ specta = { version = "=2.0.0-rc.26", features = ["derive"] }
 specta-typescript = "=0.0.13"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-firestore = "0.63"
+# tls-webpki-roots on top of the default tls-roots: Windows fills its root store lazily,
+# so on a fresh PC Google's root may be missing and rustls fails with UnknownIssuer.
+firestore = { version = "0.63", features = ["tls-webpki-roots"] }
 tokio = { version = "1", features = ["sync", "time", "macros"] }
 auto-launch = "0.6"
 strum = { version = "0.28", features = ["derive"] }
